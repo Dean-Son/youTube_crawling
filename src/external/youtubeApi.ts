@@ -1,7 +1,7 @@
 import { OAuth2Client } from "google-auth-library";
 import { google, youtube_v3 } from "googleapis";
-import { ApiCommentWriteConfig, YouTubeApiConfig } from "./types";
-import { askQuestion } from "./utils";
+import { ApiCommentWriteConfig, YouTubeApiConfig } from "../common/types";
+import { askQuestion } from "../common/utils";
 
 /**
  * YouTube Data API를 사용한 댓글 작성 클래스

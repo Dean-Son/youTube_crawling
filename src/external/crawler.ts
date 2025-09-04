@@ -1,6 +1,6 @@
 import puppeteer, { Browser, Page } from "puppeteer";
-import { CrawlConfig, CrawlResult, VideoInfo } from "./types";
-import { delay } from "./utils";
+import { CrawlConfig, CrawlResult, VideoInfo } from "../common/types";
+import { delay } from "../common/utils";
 
 /**
  * 유튜브 크롤러 클래스

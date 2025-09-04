@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 
-import { YouTubeCommentCrawler } from "./commentCrawler";
-import { YouTubeCrawler } from "./crawler";
-import { CommentCrawlResult, CrawlResult } from "./types";
+import { CommentCrawlResult, CrawlResult } from "./common/types";
 import {
   askQuestion,
   displayCommentResults,
@@ -17,9 +15,11 @@ import {
   saveCommentsToHTML,
   saveToCSV,
   saveToHTML,
-} from "./utils";
-import { YouTubeVideoPlayer } from "./videoPlayer";
-import { YouTubeApiService } from "./youtubeApi";
+} from "./common/utils";
+import { YouTubeCommentCrawler } from "./external/commentCrawler";
+import { YouTubeCrawler } from "./external/crawler";
+import { YouTubeVideoPlayer } from "./external/videoPlayer";
+import { YouTubeApiService } from "./external/youtubeApi";
 
 /**
  * 메인 애플리케이션 클래스
@@ -355,14 +355,12 @@ class YouTubeCrawlerApp {
       const csvFileName = `${baseFileName}.csv`;
       const csvPath = await saveToCSV(result.videos, {
         fileName: csvFileName,
-        filePath: process.cwd(),
       });
 
       // HTML 보고서 저장
       const htmlFileName = `${baseFileName}.html`;
       const htmlPath = await saveToHTML(result.videos, result.searchTag, {
         fileName: htmlFileName,
-        filePath: process.cwd(),
       });
 
       console.log("\n📁 저장된 파일들:");
@@ -391,18 +389,16 @@ class YouTubeCrawlerApp {
         "_"
       )}_${timestamp}`;
 
-      // CSV 저장
+      // CSV 저장 (results 폴더 사용)
       const csvFileName = `${baseFileName}.csv`;
       const csvPath = await saveCommentsToCSV(result, {
         fileName: csvFileName,
-        filePath: process.cwd(),
       });
 
-      // HTML 보고서 저장
+      // HTML 보고서 저장 (results 폴더 사용)
       const htmlFileName = `${baseFileName}.html`;
       const htmlPath = await saveCommentsToHTML(result, {
         fileName: htmlFileName,
-        filePath: process.cwd(),
       });
 
       console.log("\n📁 저장된 파일들:");

@@ -22,7 +22,8 @@ build/
 youtube_tokens.json
 *_tokens.json
 
-# 크롤링 결과 파일 (용량이 클 수 있음)
+# 크롤링 결과 파일들 (전체 폴더 제외)
+results/
 *.csv
 *.html
 youtube_*.csv

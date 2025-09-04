@@ -1,4 +1,5 @@
 import { createObjectCsvWriter } from "csv-writer";
+import * as fs from "fs";
 import * as path from "path";
 import * as readline from "readline";
 import {
@@ -102,8 +103,14 @@ export async function saveToHTML(
   searchTag: string,
   options?: CsvOptions
 ): Promise<string> {
+  // results 폴더가 없으면 생성
+  const resultsDir = path.join(process.cwd(), "results");
+  if (!fs.existsSync(resultsDir)) {
+    fs.mkdirSync(resultsDir, { recursive: true });
+  }
+
   const fileName = options?.fileName || "youtube_report.html";
-  const filePath = options?.filePath || process.cwd();
+  const filePath = options?.filePath || resultsDir;
   const fullPath = path.join(filePath, fileName);
 
   const htmlContent = generateHTMLReport(videos, searchTag);
@@ -419,8 +426,14 @@ export async function saveToCSV(
   videos: VideoInfo[],
   options?: CsvOptions
 ): Promise<string> {
+  // results 폴더가 없으면 생성
+  const resultsDir = path.join(process.cwd(), "results");
+  if (!fs.existsSync(resultsDir)) {
+    fs.mkdirSync(resultsDir, { recursive: true });
+  }
+
   const fileName = options?.fileName || "youtube_videos.csv";
-  const filePath = options?.filePath || process.cwd();
+  const filePath = options?.filePath || resultsDir;
   const fullPath = path.join(filePath, fileName);
 
   // CSV writer 설정
@@ -758,11 +771,17 @@ export async function saveCommentsToCSV(
   result: CommentCrawlResult,
   options?: CsvOptions
 ): Promise<string> {
+  // results 폴더가 없으면 생성
+  const resultsDir = path.join(process.cwd(), "results");
+  if (!fs.existsSync(resultsDir)) {
+    fs.mkdirSync(resultsDir, { recursive: true });
+  }
+
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, -5);
 
   const fileName =
     options?.fileName || `comments_${result.keyword}_${timestamp}.csv`;
-  const filePath = options?.filePath || process.cwd();
+  const filePath = options?.filePath || resultsDir;
   const fullPath = path.join(filePath, fileName);
 
   // CSV writer 설정
@@ -796,11 +815,17 @@ export async function saveCommentsToHTML(
   result: CommentCrawlResult,
   options?: CsvOptions
 ): Promise<string> {
+  // results 폴더가 없으면 생성
+  const resultsDir = path.join(process.cwd(), "results");
+  if (!fs.existsSync(resultsDir)) {
+    fs.mkdirSync(resultsDir, { recursive: true });
+  }
+
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, -5);
 
   const fileName =
     options?.fileName || `comments_${result.keyword}_${timestamp}.html`;
-  const filePath = options?.filePath || process.cwd();
+  const filePath = options?.filePath || resultsDir;
   const fullPath = path.join(filePath, fileName);
 
   const htmlContent = generateCommentHTMLReport(result);

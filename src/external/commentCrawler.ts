@@ -4,8 +4,8 @@ import {
   CommentInfo,
   CommentSearchConfig,
   CommentWriteConfig,
-} from "./types";
-import { delay } from "./utils";
+} from "../common/types";
+import { delay } from "../common/utils";
 
 /**
  * 유튜브 댓글 크롤러 클래스

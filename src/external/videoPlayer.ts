@@ -1,6 +1,6 @@
 import puppeteer, { Browser, Page } from "puppeteer";
-import { VideoPlayerConfig } from "./types";
-import { delay } from "./utils";
+import { VideoPlayerConfig } from "../common/types";
+import { delay } from "../common/utils";
 const open = require("open");
 
 /**
